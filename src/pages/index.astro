@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import PostCard from "@/components/PostCard.astro";
+import TagPill from "@/components/TagPill.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { collectTags, isPublished, sortByNewest } from "@/lib/posts";
+
+const posts = (await getCollection("blog")).filter(isPublished).sort(sortByNewest);
+const featuredPosts = posts.slice(0, 3);
+const tags = collectTags(posts).slice(0, 12);
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <h1>Code Reading Notes</h1>
+    <p>
+      A bilingual notebook for source-code reading, distributed training, systems, and
+      the engineering details behind large-scale models.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="/blog/">Read the blog</a>
+      <a class="button secondary" href="/search/">Search notes</a>
+    </div>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <h2>Recent notes</h2>
+    </div>
+    <a href="/blog/">View all</a>
+  </section>
+
+  <div class="post-list">
+    {featuredPosts.map((post) => <PostCard post={post} />)}
+  </div>
+
+  <section class="section-heading">
+    <div>
+      <h2>Topics</h2>
+    </div>
+    <a href="/tags/">All tags</a>
+  </section>
+
+  <div class="tag-list spacious">
+    {tags.map((tag) => <TagPill tag={tag.name} count={tag.count} />)}
+  </div>
+</BaseLayout>

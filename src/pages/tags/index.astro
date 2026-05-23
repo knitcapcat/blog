@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import TagPill from "@/components/TagPill.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { collectTags, isPublished, sortByNewest } from "@/lib/posts";
+
+const posts = (await getCollection("blog")).filter(isPublished).sort(sortByNewest);
+const tags = collectTags(posts);
+---
+
+<BaseLayout title="Tags" description="Browse posts by topic.">
+  <header class="page-header">
+    <p class="eyebrow">Topics</p>
+    <h1>Tags</h1>
+    <p>Use tags to follow source-code reading threads and technical themes over time.</p>
+  </header>
+
+  <div class="tag-list spacious">
+    {tags.map((tag) => <TagPill tag={tag.name} count={tag.count} />)}
+  </div>
+</BaseLayout>

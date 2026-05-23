@@ -1,0 +1,31 @@
+---
+import TagPill from "@/components/TagPill.astro";
+import { formatDate, postUrl, readingTime, type BlogPost } from "@/lib/posts";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="post-card">
+  <div class="post-meta">
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+    <span aria-hidden="true">/</span>
+    <span>{post.data.lang.toUpperCase()}</span>
+    <span aria-hidden="true">/</span>
+    <span>{readingTime(post.body)}</span>
+  </div>
+  <h2>
+    <a href={postUrl(post)}>{post.data.title}</a>
+  </h2>
+  <p>{post.data.description}</p>
+  {
+    post.data.tags.length > 0 && (
+      <div class="tag-list" aria-label="Tags">
+        {post.data.tags.map((tag) => <TagPill tag={tag} />)}
+      </div>
+    )
+  }
+</article>

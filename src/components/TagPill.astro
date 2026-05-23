@@ -1,0 +1,16 @@
+---
+import { normalizeTag } from "@/lib/posts";
+
+interface Props {
+  tag: string;
+  count?: number;
+}
+
+const { tag, count } = Astro.props;
+const href = `/tags/${normalizeTag(tag)}/`;
+---
+
+<a class="tag-pill" href={href}>
+  <span>{tag}</span>
+  {count !== undefined && <span class="tag-count">{count}</span>}
+</a>

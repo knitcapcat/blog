@@ -1,0 +1,66 @@
+---
+interface Props {
+  lang: "en" | "zh";
+}
+
+const { lang } = Astro.props;
+const repo = import.meta.env.PUBLIC_GISCUS_REPO;
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
+const category = import.meta.env.PUBLIC_GISCUS_CATEGORY;
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+const isConfigured = Boolean(repo && repoId && category && categoryId);
+const commentsTitle = lang === "zh" ? "评论" : "Comments";
+const setupHint =
+  lang === "zh"
+    ? "评论区已接入 Giscus。填好 PUBLIC_GISCUS_* 环境变量后，这里会显示 GitHub Discussions 评论。"
+    : "Giscus is wired up. Add the PUBLIC_GISCUS_* environment variables to show GitHub Discussions comments here.";
+const giscusLang = lang === "zh" ? "zh-CN" : "en";
+---
+
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">{commentsTitle}</h2>
+  {
+    isConfigured ? (
+      <>
+        <script
+          is:inline
+          src="https://giscus.app/client.js"
+          data-repo={repo}
+          data-repo-id={repoId}
+          data-category={category}
+          data-category-id={categoryId}
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang={giscusLang}
+          crossorigin="anonymous"
+          async
+        />
+        <script is:inline>
+          const giscusTheme = () =>
+            document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+          const syncGiscusTheme = () => {
+            const iframe = document.querySelector("iframe.giscus-frame");
+            iframe?.contentWindow?.postMessage(
+              { giscus: { setConfig: { theme: giscusTheme() } } },
+              "https://giscus.app"
+            );
+          };
+
+          window.addEventListener("themechange", syncGiscusTheme);
+          window.addEventListener("message", (event) => {
+            if (event.origin === "https://giscus.app" && event.data?.giscus) {
+              syncGiscusTheme();
+            }
+          });
+        </script>
+      </>
+    ) : (
+      <p class="comments-empty">{setupHint}</p>
+    )
+  }
+</section>

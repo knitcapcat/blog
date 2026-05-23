@@ -1,0 +1,38 @@
+---
+title: "How I Read Large Codebases"
+description: "A lightweight routine for turning a large repository into a map of decisions, boundaries, and runtime paths."
+pubDate: 2026-05-22
+lang: en
+tags: ["Code Reading", "Engineering Practice"]
+draft: false
+---
+
+## Start with runtime paths
+
+Static structure is useful, but runtime paths usually reveal the real shape of a system faster.
+
+When I open a large codebase, I try to identify:
+
+1. The executable entry points.
+2. The first layer of configuration and dependency wiring.
+3. The main data structures that cross module boundaries.
+4. The slow or expensive operations.
+
+## Keep a question log
+
+The most valuable notes are not only answers. They are the questions that survived the first pass.
+
+```ts
+type ReadingQuestion = {
+  question: string;
+  currentGuess: string;
+  evidence: string[];
+  nextFileToRead: string;
+};
+```
+
+That format keeps the reading process honest: every claim needs evidence, and every gap gets a next step.
+
+## Prefer maps over summaries
+
+A summary is easy to write and easy to forget. A map gives you handles for future work: file paths, call stacks, invariants, and boundaries.

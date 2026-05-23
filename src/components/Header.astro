@@ -1,0 +1,27 @@
+---
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/tags/", label: "Tags" },
+  { href: "/search/", label: "Search" }
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Home">
+    <span class="brand-mark">&gt;_</span>
+    <span>Code Reading Notes</span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+    {
+      navItems.map((item) => (
+        <a href={item.href} class:list={{ active: Astro.url.pathname === item.href }}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+    Theme
+  </button>
+</header>

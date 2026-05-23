@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import PostCard from "@/components/PostCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { collectTags, isPublished, normalizeTag, sortByNewest } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).filter(isPublished);
+  const tags = collectTags(posts);
+
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tag,
+      posts: posts
+        .filter((post) => post.data.tags.some((postTag) => normalizeTag(postTag) === tag.slug))
+        .sort(sortByNewest)
+    }
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`Tag: ${tag.name}`} description={`Posts tagged with ${tag.name}.`}>
+  <header class="page-header">
+    <p class="eyebrow">Tag</p>
+    <h1>{tag.name}</h1>
+    <p>{tag.count} {tag.count === 1 ? "post" : "posts"} in this topic.</p>
+  </header>
+
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import Comments from "@/components/Comments.astro";
+import TagPill from "@/components/TagPill.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate, readingTime, type BlogPost } from "@/lib/posts";
+
+interface Props {
+  post: BlogPost;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, headings } = Astro.props;
+const toc = headings.filter((heading) => heading.depth > 1 && heading.depth <= 3);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
+  <article class="article">
+    <header class="article-header">
+      <p class="eyebrow">{post.data.lang === "zh" ? "中文技术笔记" : "Technical note"}</p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {
+          post.data.updatedDate && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>Updated {formatDate(post.data.updatedDate)}</span>
+            </>
+          )
+        }
+        <span aria-hidden="true">/</span>
+        <span>{readingTime(post.body)}</span>
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <div class="tag-list" aria-label="Tags">
+            {post.data.tags.map((tag) => <TagPill tag={tag} />)}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="article-grid">
+      {
+        toc.length > 0 && (
+          <aside class="toc" aria-label="Table of contents">
+            <strong>On this page</strong>
+            <nav>
+              {toc.map((heading) => (
+                <a class={`toc-depth-${heading.depth}`} href={`#${heading.slug}`}>
+                  {heading.text}
+                </a>
+              ))}
+            </nav>
+          </aside>
+        )
+      }
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+
+    <Comments lang={post.data.lang} />
+  </article>
+</BaseLayout>
