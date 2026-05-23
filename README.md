@@ -4,7 +4,7 @@ A personal technical blog built with Astro, MDX, and Pagefind.
 
 ## Prerequisites
 
-Install Node.js 20 or newer. The project was verified with Node.js 24.16.0 and npm 11.13.0.
+Install Node.js 22.12.0 or newer. The project was verified with Node.js 24.16.0 and npm 11.13.0.
 
 ## Local Development
 
@@ -76,8 +76,9 @@ Cloudflare Pages is the recommended default if you do not have a custom domain y
    - Build command: `npm run build`
    - Output directory: `dist`
    - Root directory: `blog` if the repository root also contains other folders
-   - Node version: `20` or newer
+   - Node version: `22.12.0` or newer
 4. Add these environment variables if you already have them:
+   - `NODE_VERSION`: `22.12.0`
    - `SITE_URL`: `https://zejwang.pages.dev`
    - `PUBLIC_GISCUS_REPO`
    - `PUBLIC_GISCUS_REPO_ID`
