@@ -4,10 +4,10 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const repo = import.meta.env.PUBLIC_GISCUS_REPO;
-const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
-const category = import.meta.env.PUBLIC_GISCUS_CATEGORY;
-const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+const repo = import.meta.env.PUBLIC_GISCUS_REPO ?? "knitcapcat/blog";
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID ?? "R_kgDOSlvj7g";
+const category = import.meta.env.PUBLIC_GISCUS_CATEGORY ?? "Announcements";
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID ?? "DIC_kwDOSlvj7s4C9rVE";
 const isConfigured = Boolean(repo && repoId && category && categoryId);
 const commentsTitle = lang === "zh" ? "评论" : "Comments";
 const setupHint =
